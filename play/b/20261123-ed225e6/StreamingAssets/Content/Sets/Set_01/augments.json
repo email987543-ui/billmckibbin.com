@@ -1,0 +1,196 @@
+{
+  "set_id": "set_01",
+  "augments": [
+    {
+      "augment_id": "aug_steady_thread",
+      "display_name": "The Steady Thread",
+      "v1_enabled": true,
+      "description": "Your 2-cost units with an ability gain +1 Mana per second.",
+      "rarity": "Silver",
+      "category": "Stat",
+      "associated_traits": [],
+      "incompatible_traits": [],
+      "offering_round": -1,
+      "effects": [
+        {
+          "effect_key": "mana_regen_per_second_to_cost_tier",
+          "magnitude": 1,
+          "target": "2",
+          "description": "+1 mana/s to 2-costs"
+        }
+      ]
+    },
+    {
+      "augment_id": "aug_inscribed_patience",
+      "display_name": "Inscribed Patience",
+      "v1_enabled": true,
+      "description": "Loreforging units gain +50 HP and start combat with at least 50% Mana.",
+      "rarity": "Silver",
+      "category": "Stat",
+      "associated_traits": [
+        "Loreforging"
+      ],
+      "incompatible_traits": [],
+      "offering_round": -1,
+      "effects": [
+        {
+          "effect_key": "max_hp_bonus_flat_to_trait",
+          "magnitude": 50,
+          "target": "Loreforging",
+          "description": "Loreforging +50 HP"
+        },
+        {
+          "effect_key": "starting_mana_percent_to_trait",
+          "magnitude": 50,
+          "target": "Loreforging",
+          "description": "Loreforgers start at 50% mana or more"
+        }
+      ]
+    },
+    {
+      "augment_id": "aug_quickstart",
+      "display_name": "Quickstart",
+      "v1_enabled": true,
+      "description": "Start each combat with +3 gold.",
+      "rarity": "Silver",
+      "category": "Resource",
+      "associated_traits": [],
+      "incompatible_traits": [],
+      "offering_round": -1,
+      "effects": [
+        {
+          "effect_key": "gold_per_round",
+          "magnitude": 3,
+          "target": "",
+          "description": "+3 gold each combat"
+        }
+      ]
+    },
+    {
+      "augment_id": "aug_warriors_grit",
+      "display_name": "Warrior's Grit",
+      "v1_enabled": true,
+      "description": "Fighters gain +100 HP.",
+      "rarity": "Silver",
+      "category": "Stat",
+      "associated_traits": [
+        "Fighter"
+      ],
+      "incompatible_traits": [],
+      "offering_round": -1,
+      "effects": [
+        {
+          "effect_key": "max_hp_bonus_flat_to_trait",
+          "magnitude": 100,
+          "target": "Fighter",
+          "description": "Fighters +100 HP"
+        }
+      ]
+    },
+    {
+      "augment_id": "aug_steady_draw",
+      "display_name": "The Lightest Touch",
+      "v1_enabled": true,
+      "description": "Your first Surface draw (Skim) each combat barely dimples the Lake: it adds no ripples to your count. Only 1-star 1-cost Flowcrafters draw at Surface.",
+      "rarity": "Silver",
+      "category": "Mechanical",
+      "associated_traits": [],
+      "incompatible_traits": [],
+      "offering_round": -1,
+      "effects": [
+        {
+          "effect_key": "first_skim_no_ripple",
+          "magnitude": 1,
+          "target": "",
+          "description": "First Skim ripple-free"
+        }
+      ]
+    },
+    {
+      "augment_id": "aug_listeners_gift",
+      "display_name": "The Listener's Gift",
+      "v1_enabled": true,
+      "description": "Echocraft trait breakpoints count one extra unit.",
+      "rarity": "Gold",
+      "category": "Mechanical",
+      "associated_traits": [
+        "Echocraft"
+      ],
+      "incompatible_traits": [],
+      "offering_round": -1,
+      "effects": [
+        {
+          "effect_key": "trait_breakpoint_bonus_stack",
+          "magnitude": 1,
+          "target": "Echocraft",
+          "description": "Echocraft +1 virtual stack"
+        }
+      ]
+    },
+    {
+      "augment_id": "aug_deep_roots",
+      "display_name": "Deep Roots",
+      "v1_enabled": true,
+      "description": "Defenders gain 20% max HP.",
+      "rarity": "Gold",
+      "category": "Stat",
+      "associated_traits": [
+        "Defender"
+      ],
+      "incompatible_traits": [],
+      "offering_round": -1,
+      "effects": [
+        {
+          "effect_key": "max_hp_bonus_percent_to_trait",
+          "magnitude": 20,
+          "target": "Defender",
+          "description": "Defenders +20% max HP"
+        }
+      ]
+    },
+    {
+      "augment_id": "aug_partnership_bond",
+      "display_name": "Partnership Bond",
+      "v1_enabled": true,
+      "description": "All active partnership bonuses are amplified by 50%.",
+      "rarity": "Gold",
+      "category": "Mechanical",
+      "associated_traits": [],
+      "incompatible_traits": [],
+      "offering_round": -1,
+      "effects": [
+        {
+          "effect_key": "partnership_bonus_multiplier",
+          "magnitude": 1.5,
+          "target": "",
+          "description": "Partnerships 1.5x"
+        }
+      ]
+    },
+    {
+      "augment_id": "aug_ripplecaller",
+      "display_name": "The Strong Ones",
+      "v1_enabled": true,
+      "description": "Your team gains +20% ability damage and healing, but your team's distortions trigger 30% sooner.",
+      "rarity": "Gold",
+      "category": "Mechanical",
+      "associated_traits": [],
+      "incompatible_traits": [],
+      "offering_round": -1,
+      "effects": [
+        {
+          "effect_key": "ability_damage_percent_to_team",
+          "magnitude": 20,
+          "target": "",
+          "description": "+20% ability dmg and healing"
+        },
+        {
+          "effect_key": "ripple_threshold_lowered_percent",
+          "magnitude": 30,
+          "target": "",
+          "description": "Distortions trigger 30% earlier"
+        }
+      ]
+    }
+  ]
+}

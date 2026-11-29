@@ -1,0 +1,669 @@
+{
+  "set_id": "set_01",
+  "components": [
+    {
+      "component_id": "flowstone_shard",
+      "display_name": "Flowstone Shard",
+      "description": "Attack Damage component. Pair it with any component to build an item.",
+      "stat_bonus": "+10 AD",
+      "flavor": "A shard of cave flowstone, laid down by water over long years",
+      "effects": [
+        {
+          "stat_key": "attack_damage",
+          "magnitude": 10,
+          "description": "+10 AD"
+        }
+      ]
+    },
+    {
+      "component_id": "woven_cord",
+      "display_name": "Woven Cord",
+      "description": "Starting Mana component: a caster holding it casts sooner. Pair it with any component to build an item.",
+      "stat_bonus": "+15 Mana Start",
+      "flavor": "A cord threaded with memory",
+      "effects": [
+        {
+          "stat_key": "mana_start",
+          "magnitude": 15,
+          "description": "+15 starting Mana"
+        }
+      ]
+    },
+    {
+      "component_id": "bound_wedge",
+      "display_name": "Bound Wedge",
+      "description": "Armor component. Pair it with any component to build an item.",
+      "stat_bonus": "+20 Armor",
+      "flavor": "Dense material, slow to give",
+      "effects": [
+        {
+          "stat_key": "armor",
+          "magnitude": 20,
+          "description": "+20 Armor"
+        }
+      ]
+    },
+    {
+      "component_id": "ripplesilk",
+      "display_name": "Ripplesilk",
+      "description": "Magic Resist component. Pair it with any component to build an item.",
+      "stat_bonus": "+20 MR",
+      "flavor": "Watered silk, close-woven, rippled in the sheen",
+      "effects": [
+        {
+          "stat_key": "magic_resist",
+          "magnitude": 20,
+          "description": "+20 MR"
+        }
+      ]
+    },
+    {
+      "component_id": "resonator",
+      "display_name": "Resonator",
+      "description": "Ability Power component: stronger ability damage and healing (not shields or buffs). Pair it with any component to build an item.",
+      "stat_bonus": "+10% AP",
+      "flavor": "Tuned bronze that rings long after the strike",
+      "effects": [
+        {
+          "stat_key": "ability_power_percent",
+          "magnitude": 10,
+          "description": "+10% AP"
+        }
+      ]
+    },
+    {
+      "component_id": "sparkcore",
+      "display_name": "Sparkcore",
+      "description": "Attack Speed component. Pair it with any component to build an item.",
+      "stat_bonus": "+10% AS",
+      "flavor": "A core of flint and steel, quick to spark",
+      "effects": [
+        {
+          "stat_key": "attack_speed_percent",
+          "magnitude": 10,
+          "description": "+10% AS"
+        }
+      ]
+    }
+  ],
+  "combined_items": [
+    {
+      "item_id": "item_echoed_blade",
+      "display_name": "Echoed Blade",
+      "description": "Attack Damage and starting Mana; its attack crits restore Mana.",
+      "composition": [
+        "flowstone_shard",
+        "woven_cord"
+      ],
+      "effects": [
+        {
+          "stat_key": "attack_damage",
+          "magnitude": 35,
+          "description": "+35 AD"
+        },
+        {
+          "stat_key": "mana_start",
+          "magnitude": 20,
+          "description": "+20 starting Mana"
+        },
+        {
+          "stat_key": "mana_on_crit",
+          "magnitude": 10,
+          "description": "+10 Mana each time the holder's attack crits"
+        }
+      ],
+      "associated_traits": [],
+      "incompatible_traits": [],
+      "unique": false,
+      "tags": [
+        "AD",
+        "Mana"
+      ]
+    },
+    {
+      "item_id": "item_warrior_emblem",
+      "display_name": "Warrior's Emblem",
+      "description": "Attack Damage and Armor.",
+      "composition": [
+        "flowstone_shard",
+        "bound_wedge"
+      ],
+      "effects": [
+        {
+          "stat_key": "attack_damage",
+          "magnitude": 25,
+          "description": "+25 AD"
+        },
+        {
+          "stat_key": "armor",
+          "magnitude": 40,
+          "description": "+40 Armor"
+        }
+      ],
+      "associated_traits": [],
+      "incompatible_traits": [],
+      "unique": false,
+      "tags": [
+        "AD",
+        "Armor"
+      ]
+    },
+    {
+      "item_id": "item_warded_sword",
+      "display_name": "Warded Sword",
+      "description": "Attack Damage and Magic Resist.",
+      "composition": [
+        "flowstone_shard",
+        "ripplesilk"
+      ],
+      "effects": [
+        {
+          "stat_key": "attack_damage",
+          "magnitude": 25,
+          "description": "+25 AD"
+        },
+        {
+          "stat_key": "magic_resist",
+          "magnitude": 40,
+          "description": "+40 MR"
+        }
+      ],
+      "associated_traits": [],
+      "incompatible_traits": [],
+      "unique": false,
+      "tags": [
+        "AD",
+        "MR"
+      ]
+    },
+    {
+      "item_id": "item_resonant_edge",
+      "display_name": "Resonant Edge",
+      "description": "Attack Damage and Ability Power.",
+      "composition": [
+        "flowstone_shard",
+        "resonator"
+      ],
+      "effects": [
+        {
+          "stat_key": "attack_damage",
+          "magnitude": 25,
+          "description": "+25 AD"
+        },
+        {
+          "stat_key": "ability_power_percent",
+          "magnitude": 20,
+          "description": "+20% AP"
+        }
+      ],
+      "associated_traits": [],
+      "incompatible_traits": [],
+      "unique": false,
+      "tags": [
+        "AD",
+        "AP"
+      ]
+    },
+    {
+      "item_id": "item_swift_blade",
+      "display_name": "Swift Blade",
+      "description": "Attack Damage and Attack Speed.",
+      "composition": [
+        "flowstone_shard",
+        "sparkcore"
+      ],
+      "effects": [
+        {
+          "stat_key": "attack_damage",
+          "magnitude": 25,
+          "description": "+25 AD"
+        },
+        {
+          "stat_key": "attack_speed_percent",
+          "magnitude": 25,
+          "description": "+25% AS"
+        }
+      ],
+      "associated_traits": [],
+      "incompatible_traits": [],
+      "unique": false,
+      "tags": [
+        "AD",
+        "AS"
+      ]
+    },
+    {
+      "item_id": "item_double_flowstone",
+      "display_name": "Gildblade",
+      "description": "A large Attack Damage bonus.",
+      "composition": [
+        "flowstone_shard",
+        "flowstone_shard"
+      ],
+      "effects": [
+        {
+          "stat_key": "attack_damage",
+          "magnitude": 70,
+          "description": "+70 AD"
+        }
+      ],
+      "associated_traits": [],
+      "incompatible_traits": [],
+      "unique": false,
+      "tags": [
+        "AD"
+      ]
+    },
+    {
+      "item_id": "item_stillmark",
+      "display_name": "Stillmark",
+      "description": "Armor and Magic Resist; allies beside the holder take less damage.",
+      "composition": [
+        "bound_wedge",
+        "ripplesilk"
+      ],
+      "effects": [
+        {
+          "stat_key": "armor",
+          "magnitude": 40,
+          "description": "+40 Armor"
+        },
+        {
+          "stat_key": "magic_resist",
+          "magnitude": 40,
+          "description": "+40 MR"
+        },
+        {
+          "stat_key": "damage_reduction_adjacent_allies_percent",
+          "magnitude": 15,
+          "description": "Adjacent allies (not the holder) take 15% less damage while the holder lives"
+        }
+      ],
+      "associated_traits": [],
+      "incompatible_traits": [],
+      "unique": false,
+      "tags": [
+        "Armor",
+        "MR"
+      ]
+    },
+    {
+      "item_id": "item_breathwoven_robe",
+      "display_name": "Breathwoven Robe",
+      "description": "Magic Resist and Ability Power; the holder heals every second.",
+      "composition": [
+        "ripplesilk",
+        "resonator"
+      ],
+      "effects": [
+        {
+          "stat_key": "magic_resist",
+          "magnitude": 30,
+          "description": "+30 MR"
+        },
+        {
+          "stat_key": "ability_power_percent",
+          "magnitude": 20,
+          "description": "+20% AP"
+        },
+        {
+          "stat_key": "hp_regen_per_second_percent",
+          "magnitude": 2,
+          "description": "Heals 2% of max HP each second"
+        }
+      ],
+      "associated_traits": [],
+      "incompatible_traits": [],
+      "unique": false,
+      "tags": [
+        "MR",
+        "AP"
+      ]
+    },
+    {
+      "item_id": "item_skinbound_cord",
+      "display_name": "Skinbound Cord",
+      "description": "Starting Mana and Attack Speed, with a burst of Attack Speed after each cast.",
+      "composition": [
+        "woven_cord",
+        "sparkcore"
+      ],
+      "effects": [
+        {
+          "stat_key": "mana_start",
+          "magnitude": 20,
+          "description": "+20 starting Mana"
+        },
+        {
+          "stat_key": "attack_speed_percent",
+          "magnitude": 15,
+          "description": "+15% AS"
+        },
+        {
+          "stat_key": "attack_speed_buff_on_cast_percent",
+          "magnitude": 30,
+          "duration_seconds": 3,
+          "description": "+30% AS for 3s after each cast (a recast refreshes it, no stacking)"
+        }
+      ],
+      "associated_traits": [],
+      "incompatible_traits": [],
+      "unique": false,
+      "tags": [
+        "Mana",
+        "AS"
+      ]
+    },
+    {
+      "item_id": "item_weavebreaker",
+      "display_name": "Weavebreaker",
+      "description": "Ability Power and Attack Speed; its casts wear down enemy Magic Resist.",
+      "composition": [
+        "resonator",
+        "sparkcore"
+      ],
+      "effects": [
+        {
+          "stat_key": "ability_power_percent",
+          "magnitude": 30,
+          "description": "+30% AP"
+        },
+        {
+          "stat_key": "attack_speed_percent",
+          "magnitude": 15,
+          "description": "+15% AS"
+        },
+        {
+          "stat_key": "mr_shred_on_cast",
+          "magnitude": 10,
+          "description": "Each cast strips 10 MR from every enemy it damages or affects, for the rest of combat (stacks)"
+        }
+      ],
+      "associated_traits": [],
+      "incompatible_traits": [],
+      "unique": false,
+      "tags": [
+        "AP",
+        "AS"
+      ]
+    },
+    {
+      "item_id": "item_double_cord",
+      "display_name": "Echoed Thread",
+      "description": "A large starting Mana bonus.",
+      "composition": [
+        "woven_cord",
+        "woven_cord"
+      ],
+      "effects": [
+        {
+          "stat_key": "mana_start",
+          "magnitude": 30,
+          "description": "+30 starting Mana"
+        }
+      ],
+      "associated_traits": [],
+      "incompatible_traits": [],
+      "unique": false,
+      "tags": [
+        "Mana"
+      ]
+    },
+    {
+      "item_id": "item_double_wedge",
+      "display_name": "Fortress Stone",
+      "description": "A large Armor bonus.",
+      "composition": [
+        "bound_wedge",
+        "bound_wedge"
+      ],
+      "effects": [
+        {
+          "stat_key": "armor",
+          "magnitude": 80,
+          "description": "+80 Armor"
+        }
+      ],
+      "associated_traits": [],
+      "incompatible_traits": [],
+      "unique": false,
+      "tags": [
+        "Armor"
+      ]
+    },
+    {
+      "item_id": "item_double_silk",
+      "display_name": "Ripple Veil",
+      "description": "A large Magic Resist bonus.",
+      "composition": [
+        "ripplesilk",
+        "ripplesilk"
+      ],
+      "effects": [
+        {
+          "stat_key": "magic_resist",
+          "magnitude": 80,
+          "description": "+80 MR"
+        }
+      ],
+      "associated_traits": [],
+      "incompatible_traits": [],
+      "unique": false,
+      "tags": [
+        "MR"
+      ]
+    },
+    {
+      "item_id": "item_double_resonator",
+      "display_name": "Resonant Cap",
+      "description": "A large Ability Power bonus.",
+      "composition": [
+        "resonator",
+        "resonator"
+      ],
+      "effects": [
+        {
+          "stat_key": "ability_power_percent",
+          "magnitude": 50,
+          "description": "+50% AP"
+        }
+      ],
+      "associated_traits": [],
+      "incompatible_traits": [],
+      "unique": false,
+      "tags": [
+        "AP"
+      ]
+    },
+    {
+      "item_id": "item_double_spark",
+      "display_name": "Stormdrum",
+      "description": "A large Attack Speed bonus.",
+      "composition": [
+        "sparkcore",
+        "sparkcore"
+      ],
+      "effects": [
+        {
+          "stat_key": "attack_speed_percent",
+          "magnitude": 40,
+          "description": "+40% AS"
+        }
+      ],
+      "associated_traits": [],
+      "incompatible_traits": [],
+      "unique": false,
+      "tags": [
+        "AS"
+      ]
+    },
+    {
+      "item_id": "item_ward_cord",
+      "display_name": "Thornbind",
+      "description": "Starting Mana and Armor.",
+      "composition": [
+        "woven_cord",
+        "bound_wedge"
+      ],
+      "effects": [
+        {
+          "stat_key": "mana_start",
+          "magnitude": 20,
+          "description": "+20 starting Mana"
+        },
+        {
+          "stat_key": "armor",
+          "magnitude": 40,
+          "description": "+40 Armor"
+        }
+      ],
+      "associated_traits": [],
+      "incompatible_traits": [],
+      "unique": false,
+      "tags": [
+        "Mana",
+        "Armor"
+      ]
+    },
+    {
+      "item_id": "item_silent_thread",
+      "display_name": "Silent Thread",
+      "description": "Starting Mana and Magic Resist.",
+      "composition": [
+        "woven_cord",
+        "ripplesilk"
+      ],
+      "effects": [
+        {
+          "stat_key": "mana_start",
+          "magnitude": 20,
+          "description": "+20 starting Mana"
+        },
+        {
+          "stat_key": "magic_resist",
+          "magnitude": 40,
+          "description": "+40 MR"
+        }
+      ],
+      "associated_traits": [],
+      "incompatible_traits": [],
+      "unique": false,
+      "tags": [
+        "Mana",
+        "MR"
+      ]
+    },
+    {
+      "item_id": "item_amplifier",
+      "display_name": "Amplifier's Heart",
+      "description": "Starting Mana and Ability Power.",
+      "composition": [
+        "woven_cord",
+        "resonator"
+      ],
+      "effects": [
+        {
+          "stat_key": "mana_start",
+          "magnitude": 20,
+          "description": "+20 starting Mana"
+        },
+        {
+          "stat_key": "ability_power_percent",
+          "magnitude": 25,
+          "description": "+25% AP"
+        }
+      ],
+      "associated_traits": [],
+      "incompatible_traits": [],
+      "unique": false,
+      "tags": [
+        "Mana",
+        "AP"
+      ]
+    },
+    {
+      "item_id": "item_stone_and_spark",
+      "display_name": "Stoneheart Engine",
+      "description": "Armor and Attack Speed.",
+      "composition": [
+        "bound_wedge",
+        "sparkcore"
+      ],
+      "effects": [
+        {
+          "stat_key": "armor",
+          "magnitude": 40,
+          "description": "+40 Armor"
+        },
+        {
+          "stat_key": "attack_speed_percent",
+          "magnitude": 15,
+          "description": "+15% AS"
+        }
+      ],
+      "associated_traits": [],
+      "incompatible_traits": [],
+      "unique": false,
+      "tags": [
+        "Armor",
+        "AS"
+      ]
+    },
+    {
+      "item_id": "item_wedge_resonator",
+      "display_name": "Warded Crown",
+      "description": "Armor and Ability Power.",
+      "composition": [
+        "bound_wedge",
+        "resonator"
+      ],
+      "effects": [
+        {
+          "stat_key": "armor",
+          "magnitude": 40,
+          "description": "+40 Armor"
+        },
+        {
+          "stat_key": "ability_power_percent",
+          "magnitude": 20,
+          "description": "+20% AP"
+        }
+      ],
+      "associated_traits": [],
+      "incompatible_traits": [],
+      "unique": false,
+      "tags": [
+        "Armor",
+        "AP"
+      ]
+    },
+    {
+      "item_id": "item_silk_and_spark",
+      "display_name": "Windward Veil",
+      "description": "Magic Resist and Attack Speed.",
+      "composition": [
+        "ripplesilk",
+        "sparkcore"
+      ],
+      "effects": [
+        {
+          "stat_key": "magic_resist",
+          "magnitude": 40,
+          "description": "+40 MR"
+        },
+        {
+          "stat_key": "attack_speed_percent",
+          "magnitude": 15,
+          "description": "+15% AS"
+        }
+      ],
+      "associated_traits": [],
+      "incompatible_traits": [],
+      "unique": false,
+      "tags": [
+        "MR",
+        "AS"
+      ]
+    }
+  ]
+}
