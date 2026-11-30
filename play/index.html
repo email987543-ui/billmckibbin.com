@@ -9,9 +9,14 @@
 <style>
   html, body { margin: 0; height: 100%; background: #0a0f16; color: #E8D8B0; }
   body { font-family: Georgia, "Iowan Old Style", serif; }
-  main { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100%; }
+  main { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100%; overflow-x: clip; }
   [hidden] { display: none !important; }
-  #unity-canvas { display: block; background: #0a0f16; touch-action: none; }
+  /* The clipped game box: the canvas sits inside it and zoom resizes and offsets the canvas, so the page clips what overflows. */
+  #game-box { position: relative; overflow: hidden; touch-action: none; flex: none; }
+  #unity-canvas { position: absolute; left: 0; top: 0; display: block; background: #0a0f16; touch-action: none; }
+  #sideways { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; background: #0a0f16; text-align: center; font-size: 22px; }
+  #sideways p { margin: 0; }
+  #fit-button { position: absolute; z-index: 2; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); min-width: 44px; min-height: 44px; padding: 0 16px; box-sizing: border-box; font: inherit; font-size: 16px; color: #0a0f16; background: rgba(232, 216, 176, 0.92); border: 0; border-radius: 22px; touch-action: manipulation; cursor: pointer; }
   #music-line { font-size: 12px; line-height: 16px; padding: 6px 16px; text-align: center; opacity: 0.75; visibility: hidden; }
   #music-line.shown { visibility: visible; }
   .panel { background: #222; color: #E8D8B0; border-radius: 12px; padding: 32px 24px; max-width: 420px; box-sizing: border-box; text-align: center; }
@@ -29,16 +34,18 @@
   #debug-dock summary { padding: 2px 8px; background: rgba(0, 0, 0, 0.7); color: #E8D8B0; cursor: pointer; }
   #debug-env { position: absolute; right: 0; bottom: 100%; margin: 0; padding: 4px 8px; width: max-content; max-width: min(90vw, 480px); max-height: 40vh; overflow: auto; background: #000; color: #E8D8B0; white-space: pre-wrap; word-break: break-all; }
 </style>
-<script id="play-config" type="application/json">{"buildBase":"b/20261130-114f1c2","loader":"WebGL.loader.js","data":"WebGL.data.unityweb","framework":"WebGL.framework.js.unityweb","code":"WebGL.wasm.unityweb","collectorUrl":""}</script>
-<link rel="modulepreload" href="b/20261130-114f1c2/js/detect.js">
-<link rel="modulepreload" href="b/20261130-114f1c2/js/cta.js">
-<link rel="modulepreload" href="b/20261130-114f1c2/js/seed.js">
-<link rel="modulepreload" href="b/20261130-114f1c2/js/canvas.js">
-<link rel="modulepreload" href="b/20261130-114f1c2/js/cache.js">
-<link rel="modulepreload" href="b/20261130-114f1c2/js/links.js">
-<link rel="modulepreload" href="b/20261130-114f1c2/js/loaderhooks.js">
-<link rel="modulepreload" href="b/20261130-114f1c2/js/copy.js">
-<link rel="modulepreload" href="b/20261130-114f1c2/js/telemetry.js">
+<script id="play-config" type="application/json">{"buildBase":"b/20261130-9d95af0","loader":"WebGL.loader.js","data":"WebGL.data.unityweb","framework":"WebGL.framework.js.unityweb","code":"WebGL.wasm.unityweb","collectorUrl":""}</script>
+<link rel="modulepreload" href="b/20261130-9d95af0/js/detect.js">
+<link rel="modulepreload" href="b/20261130-9d95af0/js/cta.js">
+<link rel="modulepreload" href="b/20261130-9d95af0/js/seed.js">
+<link rel="modulepreload" href="b/20261130-9d95af0/js/canvas.js">
+<link rel="modulepreload" href="b/20261130-9d95af0/js/cache.js">
+<link rel="modulepreload" href="b/20261130-9d95af0/js/links.js">
+<link rel="modulepreload" href="b/20261130-9d95af0/js/loaderhooks.js">
+<link rel="modulepreload" href="b/20261130-9d95af0/js/zoom.js">
+<link rel="modulepreload" href="b/20261130-9d95af0/js/gestures.js">
+<link rel="modulepreload" href="b/20261130-9d95af0/js/copy.js">
+<link rel="modulepreload" href="b/20261130-9d95af0/js/telemetry.js">
 </head>
 <body>
 <noscript>The demo needs JavaScript. Turn it on to play.</noscript>
@@ -51,10 +58,14 @@
     <p id="loading-subhead"></p>
     <p id="loading-still"></p>
   </section>
-  <canvas id="unity-canvas" hidden></canvas>
+  <div id="game-box" hidden>
+    <canvas id="unity-canvas" hidden></canvas>
+    <button id="fit-button" type="button" hidden></button>
+  </div>
   <footer id="music-line">Some music was created with AI tools.</footer>
+  <div id="sideways" role="status" hidden><p id="sideways-line"></p></div>
   <details id="debug-dock" hidden><summary>debug</summary><pre id="debug-env" hidden></pre></details>
 </main>
-<script type="module" src="b/20261130-114f1c2/js/boot.js"></script>
+<script type="module" src="b/20261130-9d95af0/js/boot.js"></script>
 </body>
 </html>
