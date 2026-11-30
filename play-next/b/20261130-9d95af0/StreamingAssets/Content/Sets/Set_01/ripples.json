@@ -1,0 +1,31 @@
+{
+  "set_id": "set_01",
+  "first_threshold": 100,
+  "threshold_step": 100,
+  "distortion_tiers": [
+    {
+      "tier": 1,
+      "duration_seconds": 5,
+      "attack_speed_slow_percent": 15,
+      "mana_denial_percent": 0,
+      "stun_seconds": 0,
+      "banner_effect": "slowed"
+    },
+    {
+      "tier": 2,
+      "duration_seconds": 5,
+      "attack_speed_slow_percent": 20,
+      "mana_denial_percent": 30,
+      "stun_seconds": 0,
+      "banner_effect": "slowed, casts delayed"
+    },
+    {
+      "tier": 3,
+      "duration_seconds": 5,
+      "attack_speed_slow_percent": 25,
+      "mana_denial_percent": 40,
+      "stun_seconds": 0.5,
+      "banner_effect": "stalled"
+    }
+  ]
+}

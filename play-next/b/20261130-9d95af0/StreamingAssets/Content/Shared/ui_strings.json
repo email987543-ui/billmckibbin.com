@@ -1,0 +1,45 @@
+{
+  "locale": "en",
+  "strings": [
+    {
+      "key": "tower.title",
+      "text": "Tower"
+    },
+    {
+      "key": "tower.summary",
+      "text": "Tower: +{tower_resist_pct}% Armor and MR, attacks use {tower_ad_penalty_pct}% less AD. Ranged units get +{tower_range_bonus} range and stay on it."
+    },
+    {
+      "key": "tower.rule.where",
+      "text": "Each side has {tower_count_per_side} towers, the end hexes of its second row from the back. Any unit can be placed on one between rounds. No unit can move onto one during combat."
+    },
+    {
+      "key": "tower.rule.stats",
+      "text": "A unit on a tower gets +{tower_resist_pct}% Armor and MR, and its attacks use {tower_ad_penalty_pct}% less AD."
+    },
+    {
+      "key": "tower.rule.ranged",
+      "text": "A ranged unit on a tower gets +{tower_range_bonus} range and stays there, attacking the closest enemy once it is in range."
+    },
+    {
+      "key": "tower.rule.melee_target",
+      "text": "Melee units can't target an enemy on a tower while it has a living ally off the towers."
+    },
+    {
+      "key": "tower.rule.all_on_towers",
+      "text": "Once every living unit on both sides is on a tower, ranged units may leave their towers for the rest of the combat. A unit that leaves a tower loses the tower's effects."
+    },
+    {
+      "key": "tower.rule.height",
+      "text": "Height: the front rows are level 0, each row back is 1 level higher, and a tower is {tower_elevation_bonus} levels above its row. A unit gets +{height_resist_pct}% Armor and MR for each level it stands above its attacker."
+    },
+    {
+      "key": "tower.rule.melee_on_tower",
+      "text": "A melee unit on a tower gets no range bonus and does not stay there. When its target is out of range, it leaves the tower and walks toward it like any other melee unit."
+    },
+    {
+      "key": "tower.unit.range",
+      "text": "Range {base_range} + {tower_range_bonus}"
+    }
+  ]
+}
