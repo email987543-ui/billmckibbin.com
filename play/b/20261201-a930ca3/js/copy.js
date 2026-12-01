@@ -16,7 +16,6 @@ export const COPY = {
   zoom: { fit: "Fit" },
   sideways: { line: "Turn your phone upright to play." },
   page: { title: "The Chronicles auto-battler" },
-  music: { line: "" },
   a11y: { canvas: "The Chronicles auto-battler demo: the game board", progress: "Loading the demo" },
   noscript: { line: "The demo needs JavaScript. Turn it on to play." },
 };

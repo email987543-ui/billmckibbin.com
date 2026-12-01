@@ -2,7 +2,7 @@
   "schema": "soundtrack/2",
   "note": "The web demo's soundtrack: 7 clips, the rest of each required slot filled by alias entries (web/demo/subset.json music_aliases). Written by web/tools/filter_build.py from the game's manifest.",
   "credits_line": "",
-  "credits_placement": "very end of the in-game credits (Bill, 2026-10-15)",
+  "credits_placement": "no credits line is shown (Bill, 2026-11-30; reverses the 2026-10-15 placement)",
   "stinger_duck": 0.35,
   "battle_tiers": [
     {

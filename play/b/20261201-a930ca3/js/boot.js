@@ -193,7 +193,7 @@ function showCard(copy) {
   loading.hidden = true;
   canvas.hidden = true;
   gameBox.hidden = true;
-  footer.hidden = true;   // the AI-music line credits music the build plays; no card plays any
+  footer.hidden = true;   // empty since 2026-11-30 (no music credit line); kept because the canvas box measures its height
   const icon = el("img");
   icon.src = "assets/app_ripple_lake.png";
   icon.alt = "";
@@ -239,7 +239,7 @@ if (kind === "nowebgl2" || (kind === "phone" && !env.webgl2)) {
   gameBox.hidden = false;
   fitButton.textContent = COPY.zoom.fit;
   document.getElementById("sideways-line").textContent = COPY.sideways.line;
-  footer.classList.add("shown");   // the music line shows only under the build's canvas (hidden by CSS until now)
+  footer.classList.add("shown");   // the (empty) footer strip shows only under the build's canvas
 
   // The box takes the canvas's old size; the canvas sits inside it and zoom resizes and offsets it.
   // At zoom 1 the canvas is exactly the box, so tablets and computers see what they always saw.

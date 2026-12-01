@@ -1,0 +1,524 @@
+{
+  "seed": 20261130,
+  "distortion_threshold_percent": 5,
+  "round_types": {
+    "set_id": "tutorial",
+    "rounds_per_stage": 8,
+    "stage_rounds": [
+      {
+        "stage": 1,
+        "rounds": 8
+      }
+    ],
+    "default_kind": "PvE",
+    "default_label": "Creeps",
+    "rules": [
+      {
+        "stage": 1,
+        "round": 7,
+        "kind": "PvP",
+        "label": "Duel"
+      }
+    ],
+    "augment_rounds": [],
+    "match_last_round": {
+      "stage": 1,
+      "round": 8
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "gold": 0,
+      "level": 1,
+      "xp": 0,
+      "shop": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "grant_bench": [
+        "unit_001_tharen"
+      ],
+      "stash": [],
+      "creeps": [
+        {
+          "id": "creep_reed_skitterer",
+          "q": 3,
+          "r": 4,
+          "star": 1
+        }
+      ],
+      "opponent_board": []
+    },
+    {
+      "round": 2,
+      "gold": 1,
+      "level": 1,
+      "xp": 0,
+      "shop": [
+        "unit_001_tharen",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "grant_bench": [],
+      "stash": [],
+      "creeps": [
+        {
+          "id": "creep_reed_skitterer",
+          "q": 3,
+          "r": 4,
+          "star": 1
+        }
+      ],
+      "opponent_board": []
+    },
+    {
+      "round": 3,
+      "gold": 1,
+      "level": 1,
+      "xp": 0,
+      "shop": [
+        "unit_001_tharen",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "grant_bench": [],
+      "stash": [],
+      "creeps": [
+        {
+          "id": "creep_reed_skitterer",
+          "q": 2,
+          "r": 4,
+          "star": 1
+        },
+        {
+          "id": "creep_reed_skitterer",
+          "q": 4,
+          "r": 4,
+          "star": 1
+        }
+      ],
+      "opponent_board": []
+    },
+    {
+      "round": 4,
+      "gold": 1,
+      "level": 2,
+      "xp": 0,
+      "shop": [
+        "unit_002_dorren",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "grant_bench": [],
+      "stash": [],
+      "creeps": [
+        {
+          "id": "creep_reed_skitterer",
+          "q": 2,
+          "r": 4,
+          "star": 2
+        },
+        {
+          "id": "creep_reed_skitterer",
+          "q": 4,
+          "r": 4,
+          "star": 1
+        }
+      ],
+      "opponent_board": []
+    },
+    {
+      "round": 5,
+      "gold": 0,
+      "level": 2,
+      "xp": 0,
+      "shop": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "grant_bench": [],
+      "stash": [
+        "sparkcore"
+      ],
+      "creeps": [
+        {
+          "id": "creep_reed_skitterer",
+          "q": 2,
+          "r": 4,
+          "star": 2
+        },
+        {
+          "id": "creep_reed_skitterer",
+          "q": 4,
+          "r": 4,
+          "star": 2
+        }
+      ],
+      "opponent_board": []
+    },
+    {
+      "round": 6,
+      "gold": 0,
+      "level": 3,
+      "xp": 0,
+      "shop": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "grant_bench": [
+        "unit_005_veshra"
+      ],
+      "stash": [],
+      "creeps": [
+        {
+          "id": "creep_reed_skitterer",
+          "q": 2,
+          "r": 4,
+          "star": 2
+        },
+        {
+          "id": "creep_reed_skitterer",
+          "q": 3,
+          "r": 4,
+          "star": 2
+        },
+        {
+          "id": "creep_reed_skitterer",
+          "q": 4,
+          "r": 4,
+          "star": 2
+        }
+      ],
+      "opponent_board": []
+    },
+    {
+      "round": 7,
+      "gold": 0,
+      "level": 3,
+      "xp": 0,
+      "shop": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "grant_bench": [],
+      "stash": [],
+      "creeps": [],
+      "opponent_board": [
+        {
+          "id": "unit_012_faen",
+          "q": 3,
+          "r": 6,
+          "star": 1
+        },
+        {
+          "id": "unit_013_merin",
+          "q": 4,
+          "r": 6,
+          "star": 1
+        }
+      ]
+    },
+    {
+      "round": 8,
+      "gold": 6,
+      "level": 3,
+      "xp": 2,
+      "shop": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "grant_bench": [
+        "unit_013_merin"
+      ],
+      "stash": [],
+      "creeps": [
+        {
+          "id": "creep_reed_skitterer",
+          "q": 2,
+          "r": 4,
+          "star": 1
+        },
+        {
+          "id": "creep_reed_skitterer",
+          "q": 3,
+          "r": 4,
+          "star": 2
+        },
+        {
+          "id": "creep_reed_skitterer",
+          "q": 4,
+          "r": 4,
+          "star": 1
+        }
+      ],
+      "opponent_board": []
+    }
+  ],
+  "steps": [
+    {
+      "id": "r1_welcome",
+      "round": 1,
+      "text": "Welcome to the Still Lake. Your units fight on their own. You pick who fights, and where they stand.",
+      "target": "continue",
+      "from": "",
+      "action": "tap_continue",
+      "completion": "action_done"
+    },
+    {
+      "id": "r1_place",
+      "round": 1,
+      "text": "Drag Tharen onto the lit hex, or select him twice.",
+      "target": "hex:3,2",
+      "from": "bench:0",
+      "action": "drag_bench_to_hex",
+      "completion": "action_done"
+    },
+    {
+      "id": "r1_ready",
+      "round": 1,
+      "text": "Select Ready, then watch.",
+      "target": "ready",
+      "from": "",
+      "action": "press_ready",
+      "completion": "combat_ended"
+    },
+    {
+      "id": "r2_gold",
+      "round": 2,
+      "text": "This is your gold. Win or lose, you earn more gold each round.",
+      "target": "gold",
+      "from": "",
+      "action": "tap_continue",
+      "completion": "action_done"
+    },
+    {
+      "id": "r2_buy",
+      "round": 2,
+      "text": "The shop sells units. Select Tharen to buy a second copy.",
+      "target": "shop:0",
+      "from": "",
+      "action": "buy_shop_slot",
+      "completion": "action_done"
+    },
+    {
+      "id": "r2_ready",
+      "round": 2,
+      "text": "Only units on the board fight. Select Ready.",
+      "target": "ready",
+      "from": "",
+      "action": "press_ready",
+      "completion": "combat_ended"
+    },
+    {
+      "id": "r3_buy",
+      "round": 3,
+      "text": "Three copies of one unit combine into a stronger one. Buy the third Tharen.",
+      "target": "shop:0",
+      "from": "",
+      "action": "buy_shop_slot",
+      "completion": "merge_happened"
+    },
+    {
+      "id": "r3_stars",
+      "round": 3,
+      "text": "Tharen has two stars now, with more health and harder blows.",
+      "target": "unit:unit_001_tharen",
+      "from": "",
+      "action": "tap_continue",
+      "completion": "action_done"
+    },
+    {
+      "id": "r3_ready",
+      "round": 3,
+      "text": "Select Ready.",
+      "target": "ready",
+      "from": "",
+      "action": "press_ready",
+      "completion": "combat_ended"
+    },
+    {
+      "id": "r4_buy",
+      "round": 4,
+      "text": "Your level rose, so two units fit on the board. Buy Dorren.",
+      "target": "shop:0",
+      "from": "",
+      "action": "buy_shop_slot",
+      "completion": "action_done"
+    },
+    {
+      "id": "r4_place",
+      "round": 4,
+      "text": "Place Dorren beside Tharen.",
+      "target": "hex:2,2",
+      "from": "bench:0",
+      "action": "drag_bench_to_hex",
+      "completion": "action_done"
+    },
+    {
+      "id": "r4_traits",
+      "round": 4,
+      "text": "Tharen and Dorren are both Steelward. Two different Steelward units on the board unlock the trait's first bonus.",
+      "target": "trait_panel",
+      "from": "",
+      "action": "tap_continue",
+      "completion": "action_done"
+    },
+    {
+      "id": "r4_ready",
+      "round": 4,
+      "text": "Select Ready.",
+      "target": "ready",
+      "from": "",
+      "action": "press_ready",
+      "completion": "combat_ended"
+    },
+    {
+      "id": "r5_item",
+      "round": 5,
+      "text": "The creeps left an item. Select it, then select Tharen to equip it.",
+      "target": "unit:unit_001_tharen",
+      "from": "item:0",
+      "action": "equip_item",
+      "completion": "action_done"
+    },
+    {
+      "id": "r5_slots",
+      "round": 5,
+      "text": "A unit can hold up to three items.",
+      "target": "unit:unit_001_tharen",
+      "from": "",
+      "action": "tap_continue",
+      "completion": "action_done"
+    },
+    {
+      "id": "r5_ready",
+      "round": 5,
+      "text": "Select Ready.",
+      "target": "ready",
+      "from": "",
+      "action": "press_ready",
+      "completion": "combat_ended"
+    },
+    {
+      "id": "r6_place",
+      "round": 6,
+      "text": "Veshra works Flowcraft. Place Veshra behind the front line.",
+      "target": "hex:3,1",
+      "from": "bench:0",
+      "action": "drag_bench_to_hex",
+      "completion": "action_done"
+    },
+    {
+      "id": "r6_meter",
+      "round": 6,
+      "text": "This is the ripple meter. It fills as Flowcraft is cast during a fight.",
+      "target": "ripple_meter",
+      "from": "",
+      "action": "tap_continue",
+      "completion": "action_done"
+    },
+    {
+      "id": "r6_ready",
+      "round": 6,
+      "text": "Select Ready and keep an eye on the meter.",
+      "target": "ready",
+      "from": "",
+      "action": "press_ready",
+      "completion": "distortion_seen"
+    },
+    {
+      "id": "r6_distortion",
+      "round": 6,
+      "text": "A full meter distorts the Lake. It can strike either team, even yours. The banner shows who it hits.",
+      "target": "ripple_meter",
+      "from": "",
+      "action": "tap_continue",
+      "completion": "action_done"
+    },
+    {
+      "id": "r7_duel",
+      "round": 7,
+      "text": "This round you face another tactician's team. Whoever loses the fight loses HP.",
+      "target": "opponent_hp",
+      "from": "",
+      "action": "tap_continue",
+      "completion": "action_done"
+    },
+    {
+      "id": "r7_ready",
+      "round": 7,
+      "text": "Select Ready.",
+      "target": "ready",
+      "from": "",
+      "action": "press_ready",
+      "completion": "combat_ended"
+    },
+    {
+      "id": "r7_health",
+      "round": 7,
+      "text": "You won, and your opponent lost HP. A tactician at zero HP is out of the match.",
+      "target": "opponent_hp",
+      "from": "",
+      "action": "tap_continue",
+      "completion": "action_done"
+    },
+    {
+      "id": "r8_xp",
+      "round": 8,
+      "text": "Buying XP raises your level. Each level lets one more unit onto the board.",
+      "target": "buy_xp",
+      "from": "",
+      "action": "buy_xp",
+      "completion": "action_done"
+    },
+    {
+      "id": "r8_place",
+      "round": 8,
+      "text": "Place Merin. Your board holds four units now.",
+      "target": "hex:4,2",
+      "from": "bench:0",
+      "action": "drag_bench_to_hex",
+      "completion": "action_done"
+    },
+    {
+      "id": "r8_gold",
+      "round": 8,
+      "text": "Gold you keep earns a little extra each round. Spending every coin isn't always the best play.",
+      "target": "gold",
+      "from": "",
+      "action": "tap_continue",
+      "completion": "action_done"
+    },
+    {
+      "id": "r8_ready",
+      "round": 8,
+      "text": "Select Ready for the last fight.",
+      "target": "ready",
+      "from": "",
+      "action": "press_ready",
+      "completion": "combat_ended"
+    }
+  ]
+}
