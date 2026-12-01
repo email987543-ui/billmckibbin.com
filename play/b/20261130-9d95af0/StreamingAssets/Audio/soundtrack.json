@@ -1,7 +1,7 @@
 {
   "schema": "soundtrack/2",
   "note": "The web demo's soundtrack: 7 clips, the rest of each required slot filled by alias entries (web/demo/subset.json music_aliases). Written by web/tools/filter_build.py from the game's manifest.",
-  "credits_line": "Some music was created with AI tools.",
+  "credits_line": "",
   "credits_placement": "very end of the in-game credits (Bill, 2026-10-15)",
   "stinger_duck": 0.35,
   "battle_tiers": [
