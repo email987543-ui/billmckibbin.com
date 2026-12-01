@@ -1,0 +1,89 @@
+{
+  "set_id": "set_01",
+  "component_pool": [],
+  "rounds": [
+    {
+      "stage": 1,
+      "round": 1,
+      "components": 1,
+      "note": "opening creep round"
+    },
+    {
+      "stage": 1,
+      "round": 2,
+      "components": 1,
+      "note": "opening creep round"
+    },
+    {
+      "stage": 1,
+      "round": 3,
+      "components": 2,
+      "note": "last round both stage-1 lengths share — 4 components = two combined items entering stage 2"
+    },
+    {
+      "stage": 2,
+      "round": 1,
+      "components": 1,
+      "note": "creep round"
+    },
+    {
+      "stage": 2,
+      "round": 4,
+      "components": 1,
+      "source": "carousel",
+      "note": "shared draft; replaces the 2-7 row"
+    },
+    {
+      "stage": 3,
+      "round": 1,
+      "components": 1,
+      "note": "creep round"
+    },
+    {
+      "stage": 3,
+      "round": 4,
+      "components": 1,
+      "source": "carousel",
+      "note": "shared draft; replaces the 3-7 row"
+    },
+    {
+      "stage": 4,
+      "round": 1,
+      "components": 1,
+      "note": "creep round"
+    },
+    {
+      "stage": 4,
+      "round": 4,
+      "components": 1,
+      "source": "carousel",
+      "note": "shared draft; replaces the 4-7 row"
+    },
+    {
+      "stage": 5,
+      "round": 1,
+      "components": 1,
+      "note": "creep round"
+    },
+    {
+      "stage": 5,
+      "round": 4,
+      "components": 1,
+      "source": "carousel",
+      "note": "shared draft; replaces the 5-7 row"
+    },
+    {
+      "stage": 6,
+      "round": 1,
+      "components": 1,
+      "note": "creep round"
+    },
+    {
+      "stage": 6,
+      "round": 4,
+      "components": 1,
+      "source": "carousel",
+      "note": "shared draft; replaces the 6-7 row"
+    }
+  ]
+}

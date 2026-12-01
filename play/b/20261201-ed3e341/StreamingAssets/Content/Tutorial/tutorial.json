@@ -359,9 +359,18 @@
       "completion": "combat_ended"
     },
     {
+      "id": "r4_level",
+      "round": 4,
+      "text": "Your level rose to 2, so two units now fit on the board.",
+      "target": "level",
+      "from": "",
+      "action": "tap_continue",
+      "completion": "action_done"
+    },
+    {
       "id": "r4_buy",
       "round": 4,
-      "text": "Your level rose, so two units fit on the board. Buy Dorren.",
+      "text": "Buy Dorren.",
       "target": "shop:0",
       "from": "",
       "action": "buy_shop_slot",
