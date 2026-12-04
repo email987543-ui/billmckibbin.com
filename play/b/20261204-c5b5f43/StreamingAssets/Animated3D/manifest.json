@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "default_budget_triangles": 15000,
+  "texture_size": 512,
+  "max_bytes": 2000000,
+  "units": [
+    {
+      "unit_id": "unit_001_tharen",
+      "file": "c1_tharen_anim.glb",
+      "sha256": "4f6292184c4521fbed17e54263270522a38384ef1aa264ad32fa6db1a18733ff",
+      "bytes": 1331768,
+      "triangles": 15934,
+      "height": 1.0015258193016052,
+      "clips": [
+        {
+          "name": "idle",
+          "seconds": 9.933333333333334,
+          "loop": true,
+          "contact_seconds": 0.0
+        },
+        {
+          "name": "walk",
+          "seconds": 1.1,
+          "loop": true,
+          "contact_seconds": 0.0
+        },
+        {
+          "name": "attack",
+          "seconds": 0.6,
+          "loop": false,
+          "contact_seconds": 0.37
+        },
+        {
+          "name": "cast",
+          "seconds": 0.5666666666666667,
+          "loop": false,
+          "contact_seconds": 0.45
+        },
+        {
+          "name": "hit",
+          "seconds": 0.6,
+          "loop": false,
+          "contact_seconds": 0.0
+        },
+        {
+          "name": "death",
+          "seconds": 2.3,
+          "loop": false,
+          "contact_seconds": 0.0
+        }
+      ],
+      "budget_triangles": 15000
+    },
+    {
+      "unit_id": "unit_005_veshra",
+      "file": "c1_veshra_anim.glb",
+      "sha256": "e393e136b5c6d8a376ec6dcdffda10c33eff82e2544fea41fceb390f685fa9c4",
+      "bytes": 1216496,
+      "triangles": 14550,
+      "height": 0.9993538558483124,
+      "clips": [
+        {
+          "name": "idle",
+          "seconds": 9.933333333333334,
+          "loop": true,
+          "contact_seconds": 0.0
+        },
+        {
+          "name": "walk",
+          "seconds": 1.1333333333333333,
+          "loop": true,
+          "contact_seconds": 0.0
+        },
+        {
+          "name": "attack",
+          "seconds": 0.6,
+          "loop": false,
+          "contact_seconds": 0.38
+        },
+        {
+          "name": "cast",
+          "seconds": 0.36666666666666664,
+          "loop": false,
+          "contact_seconds": 0.15
+        },
+        {
+          "name": "hit",
+          "seconds": 0.6,
+          "loop": false,
+          "contact_seconds": 0.0
+        },
+        {
+          "name": "death",
+          "seconds": 3.6333333333333333,
+          "loop": false,
+          "contact_seconds": 0.0
+        }
+      ],
+      "budget_triangles": 15000
+    }
+  ]
+}
