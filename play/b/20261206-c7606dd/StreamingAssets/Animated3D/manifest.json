@@ -54,10 +54,10 @@
     {
       "unit_id": "unit_005_veshra",
       "file": "c1_veshra_anim.glb",
-      "sha256": "e393e136b5c6d8a376ec6dcdffda10c33eff82e2544fea41fceb390f685fa9c4",
-      "bytes": 1216496,
+      "sha256": "d59565bd463fd081c7b7b6fc97c3e3138360a2dfb823e38480ed926452965594",
+      "bytes": 1210136,
       "triangles": 14550,
-      "height": 0.9993538558483124,
+      "height": 1.0005919337272644,
       "clips": [
         {
           "name": "idle",
