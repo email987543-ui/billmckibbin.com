@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "generated_from": "docs/design/cosmetics/catalog.json",
+  "currency_id": "pearl",
+  "pearls_per_usd": 100,
+  "items": [
+    {
+      "id": "skin_dorren_winter_garrison",
+      "category": "unit_skin",
+      "rarity": "seed",
+      "for_sale": true,
+      "price_pearls": 500,
+      "unit_id": "unit_002_dorren",
+      "founder": false,
+      "name_key": "store.item.skin_dorren_winter_garrison.name",
+      "copy_key": "store.item.skin_dorren_winter_garrison.copy"
+    },
+    {
+      "id": "skin_faen_dockside",
+      "category": "unit_skin",
+      "rarity": "bright",
+      "for_sale": true,
+      "price_pearls": 650,
+      "unit_id": "unit_012_faen",
+      "founder": false,
+      "name_key": "store.item.skin_faen_dockside.name",
+      "copy_key": "store.item.skin_faen_dockside.copy"
+    },
+    {
+      "id": "skin_kerrin_autumn_hunt",
+      "category": "unit_skin",
+      "rarity": "bright",
+      "for_sale": true,
+      "price_pearls": 650,
+      "unit_id": "unit_024_kerrin",
+      "founder": false,
+      "name_key": "store.item.skin_kerrin_autumn_hunt.name",
+      "copy_key": "store.item.skin_kerrin_autumn_hunt.copy"
+    },
+    {
+      "id": "skin_sereth_first_frost",
+      "category": "unit_skin",
+      "rarity": "lustre",
+      "for_sale": true,
+      "price_pearls": 800,
+      "unit_id": "unit_008_sereth",
+      "founder": false,
+      "name_key": "store.item.skin_sereth_first_frost.name",
+      "copy_key": "store.item.skin_sereth_first_frost.copy"
+    },
+    {
+      "id": "skin_kessren_scholars_feast",
+      "category": "unit_skin",
+      "rarity": "lustre",
+      "for_sale": true,
+      "price_pearls": 850,
+      "unit_id": "unit_009_kessren",
+      "founder": false,
+      "name_key": "store.item.skin_kessren_scholars_feast.name",
+      "copy_key": "store.item.skin_kessren_scholars_feast.copy"
+    },
+    {
+      "id": "arena_reed_marsh_dusk",
+      "category": "arena_look",
+      "rarity": "",
+      "for_sale": true,
+      "price_pearls": 1200,
+      "unit_id": "",
+      "founder": false,
+      "name_key": "store.item.arena_reed_marsh_dusk.name",
+      "copy_key": "store.item.arena_reed_marsh_dusk.copy"
+    },
+    {
+      "id": "arena_snowbound_shore",
+      "category": "arena_look",
+      "rarity": "",
+      "for_sale": true,
+      "price_pearls": 1500,
+      "unit_id": "",
+      "founder": false,
+      "name_key": "store.item.arena_snowbound_shore.name",
+      "copy_key": "store.item.arena_snowbound_shore.copy"
+    },
+    {
+      "id": "strike_passing_squall",
+      "category": "strike_effect",
+      "rarity": "seed",
+      "for_sale": true,
+      "price_pearls": 500,
+      "unit_id": "",
+      "founder": false,
+      "name_key": "store.item.strike_passing_squall.name",
+      "copy_key": "store.item.strike_passing_squall.copy"
+    },
+    {
+      "id": "strike_reed_gust",
+      "category": "strike_effect",
+      "rarity": "bright",
+      "for_sale": true,
+      "price_pearls": 650,
+      "unit_id": "",
+      "founder": false,
+      "name_key": "store.item.strike_reed_gust.name",
+      "copy_key": "store.item.strike_reed_gust.copy"
+    },
+    {
+      "id": "strike_swallow_sweep",
+      "category": "strike_effect",
+      "rarity": "moonwhite",
+      "for_sale": true,
+      "price_pearls": 1000,
+      "unit_id": "",
+      "founder": false,
+      "name_key": "store.item.strike_swallow_sweep.name",
+      "copy_key": "store.item.strike_swallow_sweep.copy"
+    }
+  ],
+  "bundles": [
+    {
+      "id": "pearls_500",
+      "pearls": 500,
+      "usd": "4.99",
+      "name_key": "store.bundle.pearls_500.name"
+    },
+    {
+      "id": "pearls_1050",
+      "pearls": 1050,
+      "usd": "9.99",
+      "name_key": "store.bundle.pearls_1050.name"
+    },
+    {
+      "id": "pearls_2150",
+      "pearls": 2150,
+      "usd": "19.99",
+      "name_key": "store.bundle.pearls_2150.name"
+    },
+    {
+      "id": "pearls_5500",
+      "pearls": 5500,
+      "usd": "49.99",
+      "name_key": "store.bundle.pearls_5500.name"
+    }
+  ],
+  "founder": {
+    "gift_id": "founder_gift",
+    "pack_id": "founder_pack",
+    "pack_pearls": 100,
+    "pack_usd": "0.99",
+    "item_ids": [],
+    "window_end_utc": "",
+    "retired": false,
+    "offered": false
+  }
+}

@@ -9,10 +9,10 @@ import { installZoom } from "./gestures.js";
 import { cachePolicy } from "./cache.js";
 import { openPolicy } from "./links.js";
 import { bannerAction, errorHandled } from "./loaderhooks.js";
-import { COPY } from "./copy.js";
+import { loadCopy } from "./copy.js";
 import { createTelemetry, memoryStorage, uuidV4 } from "./telemetry.js";
+import { createSignIn, scriptLoader, sha256Hex } from "./signin.js";
 
-document.title = COPY.page.title;
 const cfg = JSON.parse(document.getElementById("play-config").textContent);
 const query = new URLSearchParams(location.search);
 const debug = query.get("debug") === "1";
@@ -117,6 +117,23 @@ function openUrl(url) {
 const parseProps = s => { try { return JSON.parse(s || "{}"); } catch { return {}; } };
 
 let target = null;   // the one store target every branch and the bridge read
+let unityInstance = null;   // the instance createUnityInstance gave, kept so the sign-in bridge can SendMessage
+
+// The sign-in bridge (signin.js): the public client ids come from signin.json, read once; the provider scripts preload
+// on the build path (start() below) and a sign-in opens the #signin-sheet dialog over the game.
+const signin = createSignIn({
+  readConfig: () => fetch("signin.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : null)),
+  loadScript: scriptLoader(document),
+  win: window,
+  doc: document,
+  sheet: document.getElementById("signin-sheet"),
+  behind: document.querySelector("main"),
+  instance: () => unityInstance,
+  sha256Hex,
+  setTimeout: (fn, ms) => setTimeout(fn, ms),
+  clearTimeout: id => clearTimeout(id),
+  warn: (...a) => console.warn(...a),
+});
 
 window.chroniclesPlay = {
   track(name, propsJson) {
@@ -129,6 +146,7 @@ window.chroniclesPlay = {
     target_store: target ? target.target_store : "",
   }),
   openUrlOnNextPointerUp(url) { openUrl(url); },
+  signIn: (kind, nonce, requestId, labels) => signin.signIn(kind, nonce, requestId, labels),
   audioContexts: [],
 };
 
@@ -220,102 +238,119 @@ function showCard(copy) {
   });
 }
 
-// A phone with WebGL 2 plays the build like everyone else; without it a phone gets the no-WebGL2 card.
-if (kind === "nowebgl2" || (kind === "phone" && !env.webgl2)) {
-  showCard(COPY.nowebgl2);
-} else {
-  document.getElementById("loading-headline").textContent = COPY.loading.headline;
-  document.getElementById("loading-subhead").textContent = COPY.loading.subhead;
-  const still = document.getElementById("loading-still");
-  still.textContent = COPY.loading.still;
-  const progress = document.getElementById("loading-progress");
-  // Accessible names are copy (ruling F-9).
-  canvas.setAttribute("role", "img");
-  canvas.setAttribute("aria-label", COPY.a11y.canvas);
-  progress.setAttribute("aria-label", COPY.a11y.progress);
-  const stillTimer = setTimeout(() => still.classList.add("shown"), 15000);
-  loading.hidden = false;
-  canvas.hidden = false;
-  gameBox.hidden = false;
-  fitButton.textContent = COPY.zoom.fit;
-  document.getElementById("sideways-line").textContent = COPY.sideways.line;
-  footer.classList.add("shown");   // the (empty) footer strip shows only under the build's canvas
+// The page's copy, in the browser's language (spec 10.2): only that language's table is fetched, English fetches none and
+// is every missing line's fallback, and a table that fails or stalls leaves the page in English. <html lang> says which
+// language the text is in. Nothing the page shows is drawn before the copy settles, which for English is at once.
+let COPY = null;
+loadCopy(navigator.language).then(({ lang, copy }) => {
+  COPY = copy;
+  document.documentElement.lang = lang;
+  document.title = COPY.page.title;
+  start();
+}).catch(e => { console.error("boot failed:", e && e.message ? e.message : String(e)); });
 
-  // The box takes the canvas's old size; the canvas sits inside it and zoom resizes and offsets it.
-  // At zoom 1 the canvas is exactly the box, so tablets and computers see what they always saw.
-  let boxSize = canvasBox(window.innerWidth, window.innerHeight, footer.offsetHeight);
-  const applyBox = () => {
-    boxSize = canvasBox(window.innerWidth, window.innerHeight, footer.offsetHeight);
-    gameBox.style.width = boxSize.width + "px";
-    gameBox.style.height = boxSize.height + "px";
-  };
-  applyBox();
-  const baseDpr = () => Math.min(window.devicePixelRatio || 1, 2);
-  let unity = null;   // the Unity instance, once created; its Module.devicePixelRatio sets the render DPR
-  const zoom = installZoom({
-    box: gameBox, canvas, fitButton,
-    size: () => boxSize,
-    baseDpr,
-    setDpr: d => { if (unity && unity.Module) unity.Module.devicePixelRatio = d; },
-  });
-  // A phone held sideways gets the "turn upright" overlay. Any rotation resets the zoom to Fit
-  // (the pan means nothing in the other shape), then the box is recomputed for the new window.
-  const isLandscape = () => window.innerWidth > window.innerHeight;
-  let landscape = isLandscape();
-  const showSideways = () => { sideways.hidden = !(kind === "phone" && landscape); };
-  showSideways();
-  const fit = () => {
-    applyBox();
-    const now = isLandscape();
-    if (now !== landscape) { landscape = now; zoom.reset(); showSideways(); } else zoom.resize();
-  };
-  window.addEventListener("resize", fit);
+function start() {
+  // A phone with WebGL 2 plays the build like everyone else; without it a phone gets the no-WebGL2 card.
+  if (kind === "nowebgl2" || (kind === "phone" && !env.webgl2)) {
+    showCard(COPY.nowebgl2);
+  } else {
+    document.getElementById("loading-headline").textContent = COPY.loading.headline;
+    document.getElementById("loading-subhead").textContent = COPY.loading.subhead;
+    const still = document.getElementById("loading-still");
+    still.textContent = COPY.loading.still;
+    const progress = document.getElementById("loading-progress");
+    // Accessible names are copy (ruling F-9).
+    canvas.setAttribute("role", "img");
+    canvas.setAttribute("aria-label", COPY.a11y.canvas);
+    progress.setAttribute("aria-label", COPY.a11y.progress);
+    const stillTimer = setTimeout(() => still.classList.add("shown"), 15000);
+    loading.hidden = false;
+    canvas.hidden = false;
+    gameBox.hidden = false;
+    fitButton.textContent = COPY.zoom.fit;
+    document.getElementById("sideways-line").textContent = COPY.sideways.line;
+    footer.classList.add("shown");   // the (empty) footer strip shows only under the build's canvas
 
-  let started = false, failed = false;
-  const hideLoading = () => { started = true; clearTimeout(stillTimer); loading.hidden = true; };
-  const fail = () => { if (failed) return; failed = true; clearTimeout(stillTimer); showCard(COPY.nowebgl2); };
-
-  const config = {
-    arguments: [],
-    dataUrl: cfg.buildBase + "/Build/" + cfg.data,
-    frameworkUrl: cfg.buildBase + "/Build/" + cfg.framework,
-    codeUrl: cfg.buildBase + "/Build/" + cfg.code,
-    streamingAssetsUrl: cfg.buildBase + "/StreamingAssets",
-    companyName: "Bill McKibbin",
-    productName: "Chronicles auto-battler demo",
-    productVersion: cfg.buildBase,
-    devicePixelRatio: baseDpr(),
-    cacheControl: cachePolicy,
-    // The loader's own dialogs (F-5; checked against the real loader at Task 12): never an alert.
-    showBanner(msg, type) {
-      const action = bannerAction(type, started);
-      if (action === "warn") console.warn("unity:", msg); else console.error("unity:", msg);
-      if (action === "fail") fail();
-    },
-    errorHandler(message, filename, lineno) {
-      const handled = errorHandled(filename, cfg.buildBase, location.href);
-      console.error(handled ? "page error outside the build:" : "build error:", message, filename, lineno);
-      return handled;
-    },
-  };
-
-  // The loader starts once the flag has settled, so the bridge's readCta reads the settled value.
-  // createUnityInstance exists only once the injected loader has run, so call it from onload.
-  flag.then(() => {
-    telemetry.track("webgl_load_started");
-    const s = document.createElement("script");
-    s.src = cfg.buildBase + "/Build/" + cfg.loader;
-    s.onload = () => {
-      // A loader that loaded but did not define createUnityInstance (wrong file, or an HTML body
-      // served with status 200) takes the same failure path as onerror.
-      if (typeof createUnityInstance !== "function") { fail(); return; }
-      try {
-        createUnityInstance(canvas, config, p => { progress.value = p; })
-          .then(u => { unity = u; zoom.resize(); hideLoading(); })
-          .catch(e => { fail(); console.error(e && e.message ? e.message : String(e)); });
-      } catch (e) { fail(); console.error(e && e.message ? e.message : String(e)); }
+    // The box takes the canvas's old size; the canvas sits inside it and zoom resizes and offsets it.
+    // At zoom 1 the canvas is exactly the box, so tablets and computers see what they always saw.
+    let boxSize = canvasBox(window.innerWidth, window.innerHeight, footer.offsetHeight);
+    const applyBox = () => {
+      boxSize = canvasBox(window.innerWidth, window.innerHeight, footer.offsetHeight);
+      gameBox.style.width = boxSize.width + "px";
+      gameBox.style.height = boxSize.height + "px";
     };
-    s.onerror = fail;
-    document.head.append(s);
-  });
+    applyBox();
+    const baseDpr = () => Math.min(window.devicePixelRatio || 1, 2);
+    let unity = null;   // the Unity instance, once created; its Module.devicePixelRatio sets the render DPR
+    const zoom = installZoom({
+      box: gameBox, canvas, fitButton,
+      size: () => boxSize,
+      baseDpr,
+      setDpr: d => { if (unity && unity.Module) unity.Module.devicePixelRatio = d; },
+    });
+    // A phone held sideways gets the "turn upright" overlay. Any rotation resets the zoom to Fit
+    // (the pan means nothing in the other shape), then the box is recomputed for the new window.
+    const isLandscape = () => window.innerWidth > window.innerHeight;
+    let landscape = isLandscape();
+    const showSideways = () => { sideways.hidden = !(kind === "phone" && landscape); };
+    showSideways();
+    const fit = () => {
+      applyBox();
+      const now = isLandscape();
+      if (now !== landscape) { landscape = now; zoom.reset(); showSideways(); } else zoom.resize();
+    };
+    window.addEventListener("resize", fit);
+
+    let started = false, failed = false;
+    const hideLoading = () => { started = true; clearTimeout(stillTimer); loading.hidden = true; };
+    const fail = () => { if (failed) return; failed = true; clearTimeout(stillTimer); showCard(COPY.nowebgl2); };
+
+    const config = {
+      arguments: [],
+      dataUrl: cfg.buildBase + "/Build/" + cfg.data,
+      frameworkUrl: cfg.buildBase + "/Build/" + cfg.framework,
+      codeUrl: cfg.buildBase + "/Build/" + cfg.code,
+      streamingAssetsUrl: cfg.buildBase + "/StreamingAssets",
+      companyName: "Bill McKibbin",
+      productName: "Chronicles auto-battler demo",
+      productVersion: cfg.buildBase,
+      devicePixelRatio: baseDpr(),
+      cacheControl: cachePolicy,
+      // The loader's own dialogs (F-5; checked against the real loader at Task 12): never an alert.
+      showBanner(msg, type) {
+        const action = bannerAction(type, started);
+        if (action === "warn") console.warn("unity:", msg); else console.error("unity:", msg);
+        if (action === "fail") fail();
+      },
+      errorHandler(message, filename, lineno) {
+        const handled = errorHandled(filename, cfg.buildBase, location.href);
+        console.error(handled ? "page error outside the build:" : "build error:", message, filename, lineno);
+        return handled;
+      },
+    };
+
+    // Sign-in's config and provider scripts load in the background beside the build (only when signin.json names a
+    // client id), so a sign-in later opens its sheet with the provider ready.
+    signin.preload().catch(() => {});
+
+    // The loader starts once the flag has settled, so the bridge's readCta reads the settled value.
+    // createUnityInstance exists only once the injected loader has run, so call it from onload.
+    flag.then(() => {
+      telemetry.track("webgl_load_started");
+      const s = document.createElement("script");
+      s.src = cfg.buildBase + "/Build/" + cfg.loader;
+      s.onload = () => {
+        // A loader that loaded but did not define createUnityInstance (wrong file, or an HTML body
+        // served with status 200) takes the same failure path as onerror.
+        if (typeof createUnityInstance !== "function") { fail(); return; }
+        try {
+          createUnityInstance(canvas, config, p => { progress.value = p; })
+            .then(u => { unity = u; unityInstance = u; zoom.resize(); hideLoading(); })
+            .catch(e => { fail(); console.error(e && e.message ? e.message : String(e)); });
+        } catch (e) { fail(); console.error(e && e.message ? e.message : String(e)); }
+      };
+      s.onerror = fail;
+      document.head.append(s);
+    });
+  }
 }

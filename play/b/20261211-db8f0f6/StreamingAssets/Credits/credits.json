@@ -1,0 +1,11 @@
+{
+  "schema": "credits/1",
+  "note": "The in-game credits, top to bottom. Each line is a key into Content/Loc/<language>/ui.json (an empty line is a blank line); the English wording is in Content/Loc/en/ui.json. CreditsView appends soundtrack.json's credits_line after these lines when that line is not empty (it is empty as of Bill, 2026-11-30). The wording above it is Bill's to change.",
+  "lines": [
+    "credits.line.title",
+    "",
+    "credits.line.created_by",
+    "",
+    "credits.line.sound_effects"
+  ]
+}

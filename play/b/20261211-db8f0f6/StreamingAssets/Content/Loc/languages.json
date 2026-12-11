@@ -1,0 +1,16 @@
+{
+  "languages": [
+    {
+      "code": "en",
+      "nativeName": "English",
+      "fontId": "latin",
+      "pluralRule": "one-other",
+      "enabled": true,
+      "placeholder": false,
+      "banned": [
+        "Tap",
+        "tap"
+      ]
+    }
+  ]
+}
