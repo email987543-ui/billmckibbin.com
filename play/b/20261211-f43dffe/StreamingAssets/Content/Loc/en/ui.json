@@ -263,7 +263,6 @@
   "store.confirm.close": "Close",
   "store.buy.in_progress": "Buying {item}. One moment.",
   "store.loadout": "Your looks",
-  "store.balance": "You have {pearls}",
   "store.debt": "Pearls can't be spent until your balance is above zero. Your items stay yours.",
   "store.pearls.one": "{amount} pearl",
   "store.pearls.other": "{amount} pearls",
