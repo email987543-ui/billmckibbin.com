@@ -37,22 +37,22 @@
     {
       "unit_id": "unit_004_aryth",
       "file": "c2_aryth.glb",
-      "sha256": "615a900f738c90404e640178bd5f8fba07fc860ac65a00997c7df5db9cec152f",
-      "bytes": 397848,
-      "triangles": 7486,
+      "sha256": "5550367607a140a3654027f9e5e811e6b7a79ff21833356b8170fe3b750a4785",
+      "bytes": 397828,
+      "triangles": 7487,
       "budget_triangles": 8000,
       "height": 0.9987190961837769,
-      "source_sha256": "34e49f9e2df61dd7e372e35198283be5bfa5e22ee25594b4b3d2461ee5cd8a30"
+      "source_sha256": "b5fd6b7ac6aced2e5759fee938b910305bb93e5809d91dbe1c15952f632155d6"
     },
     {
       "unit_id": "unit_005_veshra",
       "file": "c1_veshra.glb",
-      "sha256": "2fb0e27df0b4b6f5e39c0c7dde8f69f9d136c6afd871363fa5756415953eb69a",
-      "bytes": 449700,
-      "triangles": 7678,
+      "sha256": "ce93b7821e060d1cacd4e3195c1db2ebaaee0f7bb83e94d2f96292dab05e3249",
+      "bytes": 449268,
+      "triangles": 7680,
       "budget_triangles": 8000,
-      "height": 0.9944536089897156,
-      "source_sha256": "4796fe9493d588eb0aabeb0efc0c91046b1a289c83206b863e9025439a637c92"
+      "height": 0.9944537281990051,
+      "source_sha256": "f46c7caaae917293dfc10c77e28f849e29e45ec87d7341ae545ed038180caac9"
     },
     {
       "unit_id": "unit_006_hesvel",
@@ -107,12 +107,12 @@
     {
       "unit_id": "unit_020_asela",
       "file": "c2_asela.glb",
-      "sha256": "19df6dea7c082202bd8c24db85285e8d3b8aefa5a625da48636b3e004e9a703f",
-      "bytes": 448416,
-      "triangles": 7488,
+      "sha256": "71f606c54f9100aaa1442e983bb64ad76c6e899c3441bc88860659be3113ffed",
+      "bytes": 447920,
+      "triangles": 7486,
       "budget_triangles": 8000,
-      "height": 0.9855819940567017,
-      "source_sha256": "96e54b04ce44237033aa3261404c6141e206117295c77460bad34063ad348c0c"
+      "height": 0.9850181937217712,
+      "source_sha256": "47f2d8867b3965ec727e62240fe842e70de23866dab4b36596f7848a35d96689"
     },
     {
       "unit_id": "unit_022_ehran",

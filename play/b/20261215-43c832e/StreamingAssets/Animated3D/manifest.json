@@ -7,9 +7,9 @@
     {
       "unit_id": "unit_001_tharen",
       "file": "c1_tharen_anim.glb",
-      "sha256": "4f6292184c4521fbed17e54263270522a38384ef1aa264ad32fa6db1a18733ff",
-      "bytes": 1331768,
-      "triangles": 15934,
+      "sha256": "60fb40602ab756bd4b38e6f6a407141b7f9fbe358ab8df9eb3661114ac2f0b5d",
+      "bytes": 1332956,
+      "triangles": 15946,
       "height": 1.0015258193016052,
       "clips": [
         {
@@ -28,13 +28,13 @@
           "name": "attack",
           "seconds": 0.6,
           "loop": false,
-          "contact_seconds": 0.37
+          "contact_seconds": 0.35
         },
         {
           "name": "cast",
           "seconds": 0.5666666666666667,
           "loop": false,
-          "contact_seconds": 0.45
+          "contact_seconds": 0.35
         },
         {
           "name": "hit",
@@ -54,8 +54,8 @@
     {
       "unit_id": "unit_005_veshra",
       "file": "c1_veshra_anim.glb",
-      "sha256": "d59565bd463fd081c7b7b6fc97c3e3138360a2dfb823e38480ed926452965594",
-      "bytes": 1210136,
+      "sha256": "fc2741a020013593ddde48e3eb130fc8e6f76ec12aba0d8910e1d8f3ebee399a",
+      "bytes": 1210552,
       "triangles": 14550,
       "height": 1.0005919337272644,
       "clips": [
@@ -75,7 +75,7 @@
           "name": "attack",
           "seconds": 0.6,
           "loop": false,
-          "contact_seconds": 0.38
+          "contact_seconds": 0.35
         },
         {
           "name": "cast",
