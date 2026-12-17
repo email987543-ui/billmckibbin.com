@@ -1,0 +1,30 @@
+/* Support page extras. Builds on /css/style.css; no inline styles or handlers on the page. */
+.support-form { margin-top: 2rem; }
+.support-form fieldset { border: 0; margin: 0 0 1.75rem; padding: 0; }
+.support-form legend, .support-form label.field-label {
+  display: block; margin-bottom: 0.5rem; color: var(--ink-bright);
+}
+.support-form .hint { font-size: 0.85rem; color: var(--ink-faint); margin: 0.4rem 0 0; }
+.support-form .choice { display: block; margin: 0.35rem 0; cursor: pointer; }
+.support-form .choice input { margin-right: 0.6rem; accent-color: var(--teal); }
+.support-form select, .support-form textarea, .support-form input[type="text"] {
+  width: 100%; padding: 0.8rem 1rem; background: rgba(10, 16, 23, 0.85);
+  border: 1px solid var(--line); color: var(--ink-bright);
+  font-family: var(--serif); font-size: 1rem;
+}
+.support-form textarea { min-height: 9rem; resize: vertical; }
+.support-form select:focus, .support-form textarea:focus, .support-form input:focus-visible {
+  outline: 2px solid var(--teal); outline-offset: 2px; border-color: #7f929c;
+}
+.support-form .counter { text-align: right; font-size: 0.8rem; color: var(--ink-faint); }
+.support-form button.btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+/* The trap field: off screen, never shown to a person. */
+.support-form .trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.support-status { margin-top: 1.25rem; min-height: 1.5em; font-style: italic; color: var(--teal); }
+.support-status.problem { color: #e0b48a; }
+.support-closed, .support-done { border: 1px solid var(--line); background: var(--bg-raise); padding: 1.25rem 1.5rem; margin-top: 2rem; }
+.support-done .number { font-size: 1.4rem; color: var(--ink-bright); letter-spacing: 0.06em; }
+[hidden] { display: none !important; }
+.faq details { border-top: 1px solid var(--line); padding: 0.9rem 0; }
+.faq summary { cursor: pointer; color: var(--ink-bright); }
+.faq details p { margin-top: 0.6rem; }

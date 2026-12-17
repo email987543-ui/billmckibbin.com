@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support | Still Lake Tactics | Bill McKibbin</title>
+<meta name="description" content="Report a problem with the Still Lake Tactics game, and find answers to common questions.">
+<meta name="theme-color" content="#0a0f16">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="canonical" href="https://billmckibbin.com/tactics/support/">
+<link rel="stylesheet" href="/css/style.css?v=4">
+<link rel="stylesheet" href="/tactics/support/support.css?v=1">
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <a class="wordmark" href="/">Bill McKibbin</a>
+  <ul class="nav-links">
+    <li><a href="/chronicles/">Chronicles of the Still Lake</a></li>
+    <li><a href="/progress/">Progress</a></li>
+    <li><a href="/#signup">Newsletter</a></li>
+    <li><a href="/about.html">About</a></li>
+    <li><a href="/press.html">Press</a></li>
+    <li><a href="/tactics/" aria-current="page">Game</a></li>
+  </ul>
+</nav>
+
+<header class="page-hero">
+  <div class="inner">
+    <p class="kicker">Still Lake Tactics</p>
+    <h1 class="display">Support</h1>
+  </div>
+</header>
+
+<nav class="tactics-menu" aria-label="Game section">
+  <ul>
+    <li><a href="/tactics/">Home</a></li>
+    <li><a href="/tactics/faq/">FAQ</a></li>
+    <li><a href="/tactics/support/" aria-current="page">Support</a></li>
+    <li><a href="/tactics/privacy/">Privacy</a></li>
+    <li><a href="/tactics/terms/">Terms</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section class="section">
+    <div class="inner left">
+      <h2>Report a problem</h2>
+      <p class="lede">Tell us what went wrong. Reports help find and fix problems. This form cannot send an answer back to you.</p>
+
+      <div id="support-closed" class="support-closed" hidden>
+        <p>The report form is not open yet. Please check back later.</p>
+        <p>Until then, you can write to us for help at <a class="text-link" href="mailto:author@billmckibbin.com">author@billmckibbin.com</a>.</p>
+      </div>
+
+      <form id="support-form" class="support-form" novalidate>
+        <fieldset>
+          <legend>Are you 13 or older?</legend>
+          <label class="choice"><input type="radio" name="age" value="adult" required> Yes, I am 13 or older</label>
+          <label class="choice"><input type="radio" name="age" value="child" required> No, I am under 13</label>
+        </fieldset>
+
+        <p id="support-child" class="support-child" aria-live="polite" hidden>Ask a parent or guardian to send this report for you.</p>
+
+        <div id="support-body" hidden>
+        <fieldset>
+          <label class="field-label" for="support-category">What is the problem about?</label>
+          <select id="support-category" name="category">
+            <option value="purchase">Purchase</option>
+            <option value="account">Account</option>
+            <option value="match">Match</option>
+            <option value="other" selected>Other</option>
+          </select>
+        </fieldset>
+
+        <div id="adult-fields">
+          <fieldset>
+            <label class="field-label" for="support-text">What happened?</label>
+            <textarea id="support-text" name="text" maxlength="1000" rows="6" aria-describedby="support-text-hint"></textarea>
+            <div class="counter" id="support-counter" aria-live="off">0 / 1000</div>
+            <p class="hint" id="support-text-hint">Please do not include personal details such as your name, email address or phone number. Reports are kept for 180 days.</p>
+          </fieldset>
+          <fieldset>
+            <label class="field-label" for="support-player">Player ID (optional)</label>
+            <input type="text" id="support-player" name="claimedPlayerId" maxlength="64" autocomplete="off" spellcheck="false" aria-describedby="support-player-hint">
+            <p class="hint" id="support-player-hint">In the game, select Settings, then Account. Your player ID is shown there.</p>
+          </fieldset>
+        </div>
+
+        <!-- The trap field: left empty by a person, filled in by scripts. -->
+        <div class="trap" aria-hidden="true">
+          <label for="support-website">Website</label>
+          <input type="text" id="support-website" name="website" tabindex="-1" autocomplete="off" value="">
+        </div>
+
+        <p id="support-apple" hidden>For a purchase made through Apple, you can also use <a class="text-link" href="https://reportaproblem.apple.com/" rel="noopener">Apple's Report a Problem page</a>.</p>
+
+        <button type="submit" class="btn" id="support-send">Send report</button>
+        </div>
+        <p class="support-status" id="support-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div id="support-done" class="support-done" role="status" tabindex="-1" hidden>
+        <p><strong>Report received</strong></p>
+        <p>Your report number is <span class="number" id="support-number"></span></p>
+        <p id="support-done-apple" hidden>For a purchase made through Apple, you can also use <a class="text-link" href="https://reportaproblem.apple.com/" rel="noopener">Apple's Report a Problem page</a>.</p>
+      </div>
+
+      <noscript><p>The report form needs JavaScript. Please turn it on for this page and reload.</p></noscript>
+    </div>
+  </section>
+
+  <section class="section raise">
+    <div class="inner left faq">
+      <h2>Common questions</h2>
+      <details>
+        <summary>Where do I find my player ID?</summary>
+        <p>In the game, select Settings, then Account. Your player ID is shown there.</p>
+      </details>
+      <details>
+        <summary>How do I delete my account?</summary>
+        <p>In the game, select Settings, then Account, then Delete account. Your pearls and items are deleted and cannot be restored. Reports sent from the game under that account are deleted with it.</p>
+      </details>
+      <details>
+        <summary>A purchase did not arrive</summary>
+        <p>Choose Purchase in the form above and describe what happened. For a purchase made through Apple, you can also use <a class="text-link" href="https://reportaproblem.apple.com/" rel="noopener">Apple's Report a Problem page</a>.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <a class="wordmark" href="/">Bill McKibbin</a>
+  <ul class="footer-links">
+    <li><a href="/chronicles/">Chronicles of the Still Lake</a></li>
+    <li><a href="/progress/">Progress</a></li>
+    <li><a href="/about.html">About</a></li>
+    <li><a href="/press.html">Press</a></li>
+    <li><a href="/faq.html">FAQ</a></li>
+    <li><a href="/privacy.html">Privacy</a></li>
+  </ul>
+  <div class="footer-social" aria-label="Follow">
+    <a href="https://x.com/TheStillLake" rel="me" aria-label="Follow on X"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>X</a>
+    <a href="https://www.tiktok.com/@thestilllake" rel="me" aria-label="Follow on TikTok"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TikTok</a>
+  </div>
+  <p class="fine">© 2026 Bill McKibbin. All rights reserved.</p>
+  <p class="calm">The water is calming.</p>
+</footer>
+<script src="/tactics/support/support.js?v=2" defer></script>
+</body>
+</html>

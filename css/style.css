@@ -585,3 +585,30 @@ a { color: var(--ink-bright); }
 .intro-skip:hover, .intro-skip:focus-visible { color: #cdd8da; }
 body.intro-lock { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .intro { display: none; } }
+
+/* ---------- Game section (/tactics/) ---------- */
+.tactics-menu { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 0.7rem 1.5rem; }
+.tactics-menu ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.8rem; }
+.tactics-menu a {
+  display: inline-block; padding: 0.45rem 0; color: var(--ink-soft); text-decoration: none;
+  font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase;
+}
+.tactics-menu a:hover, .tactics-menu a:focus-visible { color: var(--ink-bright); }
+.tactics-menu a[aria-current="page"] { color: var(--ink-bright); border-bottom: 1px solid var(--teal); }
+.prose ul, .prose ol { margin: 1.1em 0 0 1.3rem; }
+.prose li { margin-bottom: 0.5rem; }
+.prose li::marker { color: var(--ink-faint); }
+.prose h2 { margin-top: 3rem; }
+.prose strong { font-weight: 400; color: var(--ink-bright); }
+.shots { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem; margin-top: 2.2rem; }
+.shots figure { margin: 0; flex: 0 1 calc((100% - 2.4rem) / 3); min-width: 0; }
+.shots img { width: 100%; height: auto; border: 1px solid var(--line); }
+.shots figcaption { margin-top: 0.6rem; font-size: 0.85rem; color: var(--ink-soft); }
+.store-line { margin-top: 1.6rem; color: var(--ink-soft); font-style: italic; }
+.tactics-links { list-style: none; margin-top: 1.4rem; }
+.tactics-links li { margin: 0.5rem 0; }
+@media (max-width: 640px) {
+  .shots { max-width: 20rem; margin-left: auto; margin-right: auto; }
+  .shots figure { flex-basis: 100%; }
+  .tactics-menu ul { gap: 0.2rem 1.1rem; }
+}
