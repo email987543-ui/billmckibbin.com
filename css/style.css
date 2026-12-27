@@ -677,3 +677,16 @@ body.intro-lock { overflow: hidden; }
   .shots figure { flex-basis: 100%; }
   .tactics-menu ul { gap: 0.2rem 1.1rem; }
 }
+
+/* ---------- the cookie question (Europe only, js/consent.js) ---------- */
+.cookie-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 100;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.9rem 2rem;
+  padding: 1.1rem max(1.2rem, 4vw) calc(1.1rem + env(safe-area-inset-bottom));
+  background: var(--bg-raise); border-top: 1px solid var(--gold-line);
+}
+.cookie-bar p { margin: 0; max-width: 60ch; font-size: 1.1rem; line-height: 1.45; color: var(--ink); text-align: left; }
+.cookie-bar div { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.cookie-bar .btn, [data-cookie-choice] .btn { min-height: 44px; padding: 0.6rem 1.3rem; }
+.cookie-bar .btn:focus-visible, [data-cookie-choice] .btn:focus-visible { outline: 2px solid var(--moon); outline-offset: 2px; }
+@media (max-width: 560px) { .cookie-bar div { width: 100%; } .cookie-bar .btn { flex: 1; padding: 0.6rem 0.5rem; } }
